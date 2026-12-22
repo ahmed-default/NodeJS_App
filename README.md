@@ -46,9 +46,3 @@ If the installation was successful, you should be able to run the following comm
 
 ## Access Application on Browser
     http://localhost:3000/
-
-## Metrics
-Prometheus-format metrics are served at `http://localhost:3000/metrics`: request
-counts by method, route and status, request duration, a gauge for the MongoDB
-connection, process uptime and memory. The format is written by hand in
-`app.js`, so there is no metrics dependency in `package.json`.
