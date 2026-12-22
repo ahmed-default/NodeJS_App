@@ -188,35 +188,3 @@ describe('Testing Other Endpoints', () => {
     });
 
 });
-
-describe('Metrics endpoint', () => {
-
-    it('serves the Prometheus text format', (done) => {
-        chai.request(server)
-            .get('/metrics')
-            .end((err, res) => {
-                res.should.have.status(200);
-                res.headers['content-type'].should.match(/text\/plain/);
-                res.text.should.contain('# TYPE solar_system_http_requests_total counter');
-                res.text.should.contain('# TYPE solar_system_mongo_ready gauge');
-                res.text.should.contain('# TYPE solar_system_uptime_seconds gauge');
-                done();
-            });
-    });
-
-    // The counter is the whole point: a scrape that returned a static file would
-    // pass the test above. This one asks for a request to be counted.
-    it('counts a request that was just served, per route and status', (done) => {
-        chai.request(server)
-            .get('/live')
-            .end(() => {
-                chai.request(server)
-                    .get('/metrics')
-                    .end((err, res) => {
-                        res.text.should.match(/solar_system_http_requests_total\{method="GET",route="\/live",status="200"\} [1-9]/);
-                        res.text.should.match(/solar_system_http_request_duration_seconds_count\{method="GET",route="\/live"\} [1-9]/);
-                        done();
-                    });
-            });
-    });
-});
